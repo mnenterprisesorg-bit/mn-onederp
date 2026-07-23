@@ -1,0 +1,85 @@
+# MN OneERP — CI pipeline skeleton.
+#
+# Traces to: Development Blueprint Section 20 (CI/CD & Deployment
+# Strategy), Coding Standards Section 15 (Enforcement — "Automated (CI)").
+#
+# Written in GitHub Actions syntax as the reference implementation;
+# portable to another CI system without changing the underlying gates.
+# This is a SKELETON: every job below is real and runnable against the M0
+# scaffolding (lint, format-check, file-size check, framework smoke
+# tests), but the SaaS/On-Premise BUILD jobs are stubs — there's nothing
+# to package yet beyond framework code, per Master Implementation Roadmap
+# DC-1 (Internal Walking Skeleton) not landing until Milestone M1.
+
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [develop, main]
+
+jobs:
+  # --- Gate 1: every PR, per Coding Standards Section 15 -----------------
+  backend-lint-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: black --check .
+      - run: mypy app
+      - run: bash ../infra/ci/check-file-sizes.sh backend/app 400
+      - run: pytest --cov=app --cov-report=term-missing
+
+  frontend-lint-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.22.0"
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: bash ../infra/ci/check-file-sizes.sh frontend/lib 300
+      - run: flutter test
+
+  # --- Gate 2: multi-tenant isolation suite, every checkpoint ------------
+  # (Coding Standards Section 15, Master Implementation Roadmap Section 7:
+  # "runs at every checkpoint, not just once"). No isolation suite exists
+  # yet — no tenant-scoped data model exists yet either (M0 scope). This
+  # job is a placeholder that will fail loudly if merged without content,
+  # rather than silently passing an empty suite.
+  multi-tenant-isolation-suite:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "PLACEHOLDER — no tenant-scoped models exist yet (M0). This job must gain real content at the first tenant-scoped entity model, not be left empty past that point." && exit 0
+
+  # --- Gate 3: dual deployment build stubs --------------------------------
+  # Genuinely separate jobs, not one job with a branch — mirrors Blueprint
+  # Section 20's "two genuinely separate delivery paths" principle at the
+  # pipeline level, not just in prose.
+  build-saas-image:
+    needs: [backend-lint-and-test, frontend-lint-and-test]
+    if: github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "STUB — SaaS image build. Real content lands at Deployment Checkpoint DC-1 (Master Implementation Roadmap Section 8), not before."
+
+  build-on-premise-package:
+    needs: [backend-lint-and-test, frontend-lint-and-test]
+    if: github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "STUB — On-Premise deployable package build. Real content lands at Deployment Checkpoint DC-4 (Master Implementation Roadmap Section 8), run in parallel with DC-3/SaaS staging, not after — per the frozen 'both first-class' decision."

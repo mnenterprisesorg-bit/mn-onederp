@@ -1,0 +1,26 @@
+# Backend
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+backend/.env
+backend/var/storage/
+
+# Frontend (Flutter-CLI-generated, not hand-authored — see frontend/README.md)
+frontend/android/
+frontend/ios/
+frontend/web/
+frontend/build/
+frontend/.dart_tool/
+frontend/**/*.g.dart
+frontend/**/*.freezed.dart
+
+# General
+.DS_Store
+*.log
+.idea/
+.vscode/

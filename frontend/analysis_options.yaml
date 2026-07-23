@@ -1,0 +1,32 @@
+# MN OneERP Frontend — linting & formatting.
+#
+# Traces to: Coding Standards Sections 2-3 (max 300 lines/file, max 40
+# lines/function for Flutter). Standard `flutter_lints` has no built-in
+# file/function-length rule — those two limits are enforced instead via
+# the custom line-count check in infra/ci (see infra/ci/check-file-sizes.sh)
+# and via manual code review (Coding Standards Section 11's checklist),
+# not by this file alone. This file carries every rule Dart's own
+# analyzer *can* enforce mechanically.
+
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+
+linter:
+  rules:
+    - always_declare_return_types
+    - avoid_print # use a proper logger once one is introduced — Coding Standards Section 8
+    - avoid_dynamic_calls
+    - prefer_final_locals
+    - prefer_const_constructors
+    - require_trailing_commas
+    - unawaited_futures
+    - unnecessary_this
+    - sort_constructors_first

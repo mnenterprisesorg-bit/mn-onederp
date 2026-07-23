@@ -1,0 +1,33 @@
+# EditorConfig — https://editorconfig.org
+# Complements, does not replace, the per-language formatters (black for
+# Python, dart format for Dart) already configured in
+# backend/pyproject.toml and frontend/analysis_options.yaml — this file
+# covers editor-level basics (indentation, line endings, trailing
+# whitespace) those tools don't touch directly.
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+
+[*.py]
+indent_size = 4
+max_line_length = 100
+
+[*.dart]
+indent_size = 2
+
+[*.{yml,yaml}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+# Markdown uses trailing double-space for hard line breaks in some tools;
+# don't strip it project-wide.
+
+[Makefile]
+indent_style = tab

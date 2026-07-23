@@ -1,0 +1,24 @@
+# CODEOWNERS
+#
+# Placeholder structure — replace every @placeholder-* below with real
+# GitHub usernames or teams once the team roster exists. No usernames are
+# known at this repository-hardening stage, so this file establishes the
+# *shape* of ownership (which paths need which kind of review) without
+# inventing names that don't correspond to real people.
+
+# Default owner for anything not matched below
+* @placeholder-maintainers
+
+# The engineering constitution — changes here need the highest bar
+/docs/enterprise-architecture/09-coding-standards.md @placeholder-architecture-lead
+
+# Frozen planning documents in general — any change is a Change Request
+# by definition (Coding Standards Section 12), so review is deliberately
+# strict
+/docs/enterprise-architecture/ @placeholder-architecture-lead
+
+/backend/ @placeholder-backend-lead
+/frontend/ @placeholder-frontend-lead
+/infra/ @placeholder-devops-lead
+
+/SECURITY.md @placeholder-security-contact

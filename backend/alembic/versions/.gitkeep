@@ -1,0 +1,2 @@
+# No migrations yet. The first migration lands with the Cross-Cutting
+# Platform Foundation's entity models (subsequent, explicitly-scoped pass).

@@ -1,0 +1,31 @@
+# Normalize line endings for everyone, regardless of OS/editor config.
+* text=auto eol=lf
+
+*.py text
+*.dart text
+*.md text
+*.yml text
+*.yaml text
+*.json text
+*.toml text
+*.sh text eol=lf
+
+# Binary — never diff, never line-ending-normalize
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+
+# Generated code — excluded from GitHub's diff view (still tracked, just
+# not reviewed line-by-line, since it's regenerated, not hand-edited)
+*.g.dart linguist-generated=true
+*.freezed.dart linguist-generated=true
+
+# Keep this repo's language stats meaningful — don't count frozen
+# planning docs or vendored/generated code as "the project"
+docs/enterprise-architecture/* linguist-documentation=true

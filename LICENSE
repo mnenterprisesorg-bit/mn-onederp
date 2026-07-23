@@ -1,0 +1,17 @@
+Copyright (c) 2026 MN OneERP. All Rights Reserved.
+
+This software and associated documentation are proprietary. No part of
+this repository may be copied, modified, distributed, sublicensed, or
+used except as expressly authorized in a separate written agreement.
+
+---
+
+NOTE TO MAINTAINERS: this is a placeholder default, not a final legal
+determination. Nothing in the nine frozen Enterprise Architecture Package
+documents specifies a license type — this file defaults to "proprietary,
+all rights reserved" as the conservative choice for a commercial
+SaaS/On-Premise product, rather than defaulting to an open-source license
+(MIT, Apache 2.0, etc.) without that being an explicit decision. Replace
+this file's content once an actual license type is confirmed — that's a
+business/legal decision, not a scaffolding one, and this repository-
+hardening pass isn't the place to make it unilaterally.

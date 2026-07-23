@@ -1,0 +1,54 @@
+# MN OneERP — local development environment.
+#
+# Traces to: Development Blueprint Section 20 (CI/CD & Deployment
+# Strategy). This compose file is the SaaS-representative local dev
+# environment. On-Premise's own packaging (Master Implementation Roadmap
+# DC-4) is a separate, later artifact — not this file, per Blueprint
+# Section 20's "two genuinely separate delivery paths" principle; this
+# file is not meant to double as the On-Premise installer.
+#
+# Run from the repository root: docker compose -f infra/docker-compose.yml up --build
+
+services:
+  platform-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: mn_onederp_platform
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - platform_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    env_file:
+      - ../backend/.env
+    environment:
+      PLATFORM_DATABASE_URL: postgresql+psycopg://postgres:postgres@platform-db:5432/mn_onederp_platform
+    ports:
+      - "8000:8000"
+    depends_on:
+      platform-db:
+        condition: service_healthy
+    volumes:
+      - ../backend:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+volumes:
+  platform_db_data:
+
+# NOTE: per-tenant databases are NOT declared as static compose services —
+# they're provisioned dynamically (one per tenant, Phase 4 Section 1.1),
+# a platform-level operation that doesn't exist yet in this milestone.
+# Local development against a real tenant database, once tenant
+# provisioning exists, will connect to additional databases on this same
+# platform-db instance rather than requiring a compose service per tenant.
